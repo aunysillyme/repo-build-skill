@@ -21,13 +21,14 @@ const manifestRules=new Set(['A_CMD','R_DESC','R_META','R_VERSION','R_FILES','O_
 export const rules=[...people,...agents,...engines,...registries,...workflows,...privacy,...proof,...credits,...set,...online];
 export function createContext(root,options={}) {
   root=resolve(root);if(!existsSync(root)||!statSync(root).isDirectory())throw Error('Check path must be a directory.');
-  const files=publicFiles(root),cache=new Map();
-  const read=file=>{if(!files.includes(file))return '';if(!cache.has(file)){try{cache.set(file,textFile(root,file));}catch(e){if(e.code==='ENOENT')cache.set(file,'');else throw e;}}return cache.get(file);};
+  const files=publicFiles(root),fileSet=new Set(files),dirSet=new Set(),checkedDirs=new Set(),cache=new Map();
+  for(const f of files){let at=f.indexOf('/');while(at>0){dirSet.add(f.slice(0,at));at=f.indexOf('/',at+1);}}
+  const read=file=>{if(!fileSet.has(file))return '';if(!cache.has(file)){try{cache.set(file,textFile(root,file,checkedDirs));}catch(e){if(e.code==='ENOENT')cache.set(file,'');else throw e;}}return cache.get(file);};
   const config=jsonOptional(root,'.repo-build/config.json',{});
   if(config.disable!==undefined&&(typeof config.disable!=='object'||!config.disable||Array.isArray(config.disable)))throw Error('disable must map rule codes to reasons.');
   for(const [id,reason]of Object.entries(config.disable||{})){if(!rules.some(r=>r.id===id))throw Error(`Unknown disabled code: ${id}`);if(typeof reason!=='string'||!reason.trim())throw Error(`Disabled code ${id} needs a reason.`);}
   const env=options.env||process.env,manifests=readManifests(root),privateLists=loadPrivateLists(root,env);
-  return {root,files,read,exists:file=>files.includes(file),facts:readFacts(root),...manifests,config,privateLists,options,env,now:options.now?new Date(options.now).getTime():Date.now(),fetch:options.fetchImpl||options.fetch||globalThis.fetch,history:options.history&&existsSync(join(root,'.git'))?historyItems(root):[],workflows:files.filter(f=>/^\.github\/workflows\/.*\.ya?ml$/.test(f)).map(file=>readWorkflow(file,read(file)))};
+  return {root,files,fileSet,read,exists:file=>fileSet.has(file),hasDir:dir=>dirSet.has(dir),facts:readFacts(root),...manifests,config,privateLists,options,env,now:options.now?new Date(options.now).getTime():Date.now(),fetch:options.fetchImpl||options.fetch||globalThis.fetch,history:options.history&&existsSync(join(root,'.git'))?historyItems(root):[],workflows:files.filter(f=>/^\.github\/workflows\/.*\.ya?ml$/.test(f)).map(file=>readWorkflow(file,read(file)))};
 }
 export async function check(root='.',options={}) {
   let c;try{c=createContext(root,options);}catch(e){return {version:VERSION,profile:'invalid',results:[],summary:summarize([]),exitCode:2,error:e.message};}

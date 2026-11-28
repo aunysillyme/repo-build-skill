@@ -3,15 +3,22 @@ import { resolve, relative, sep, join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 export const digest = bytes => createHash('sha256').update(bytes).digest('hex');
-export function owned(root, file, mustExist = true) {
+/** @param {string} root @param {string} file @param {boolean} [mustExist] @param {Set<string>} [checkedDirs] */
+export function owned(root, file, mustExist = true, checkedDirs = undefined) {
   if (typeof file !== 'string' || !file || file.includes('\\') || file.split('/').includes('..') || /^[A-Za-z]:|^\//.test(file)) throw Error('Expected a relative owned path');
   const base = resolve(root), full = resolve(base, file);
   if (full !== base && !full.startsWith(base + sep)) throw Error('Path leaves root');
+  const parts = relative(base, full).split(sep).filter(Boolean);
   let current = base;
-  for (const part of ['', ...relative(base, full).split(sep).filter(Boolean)]) {
-    current = part ? join(current, part) : current;
-    try { if (lstatSync(current).isSymbolicLink()) throw Error('Symlink path refused'); }
-    catch (e) { if (e.code !== 'ENOENT' || mustExist) throw e; }
+  for (let i = 0; i <= parts.length; i++) {
+    if (i > 0) current = join(current, parts[i - 1]);
+    const isDir = i < parts.length;
+    if (isDir && checkedDirs?.has(current)) continue;
+    try {
+      const st = lstatSync(current);
+      if (st.isSymbolicLink()) throw Error('Symlink path refused');
+      if (isDir && st.isDirectory()) checkedDirs?.add(current);
+    } catch (e) { if (e.code !== 'ENOENT' || mustExist) throw e; }
   }
   return full;
 }
@@ -44,8 +51,9 @@ export function publicFiles(root) {
   const gitlinks = new Set(git(root,['ls-files','-s','-z']).split('\0').flatMap(record => { const m = record.match(/^(\d+) [0-9a-f]+ \d\t([\s\S]*)$/); return m?.[1] === '160000' ? [m[2]] : []; }));
   return [...new Set(git(root,['ls-files','-z','--cached','--others','--exclude-standard']).split('\0').filter(file => file && !file.endsWith('/') && !gitlinks.has(file)))];
 }
-export function textFile(root,file) {
+/** @param {string} root @param {string} file @param {Set<string>} [checkedDirs] */
+export function textFile(root, file, checkedDirs = undefined) {
   const full = join(root,file), st = lstatSync(full);
-  const bytes = st.isSymbolicLink() ? Buffer.from(readlinkSync(full)) : readFileSync(owned(root,file));
+  const bytes = st.isSymbolicLink() ? Buffer.from(readlinkSync(full)) : readFileSync(owned(root,file,true,checkedDirs));
   return bytes.includes(0) ? '' : bytes.toString('utf8');
 }

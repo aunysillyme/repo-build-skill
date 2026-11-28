@@ -14,7 +14,7 @@ const workflowFiles = (await fs.readdir(workflowDirectory)).filter(file => /\.ya
 const templateFiles = (await fs.readdir(templateDirectory)).filter(file => /\.ya?ml$/.test(file)).map(file => path.join(templateDirectory, file));
 
 test('the maintained workflows and shipped templates cover the specified jobs', () => {
-  assert.deepEqual(workflowFiles.map(file => path.basename(file)).sort(), ['check.yml', 'cla.yml', 'proof.yml', 'release.yml', 'repo-health.yml', 'scorecard.yml']);
+  assert.deepEqual(workflowFiles.map(file => path.basename(file)).sort(), ['check.yml', 'cla.yml', 'notify-dev-site.yml', 'proof.yml', 'release.yml', 'repo-health.yml', 'scorecard.yml']);
   assert.deepEqual(templateFiles.map(file => path.basename(file)).sort(), ['check-minimal.yml', 'release-npm.yml', 'release-pypi.yml', 'repo-health.yml', 'scorecard.yml']);
   assert.deepEqual(workflowRules.map(rule => rule.id).sort(), ['W_CREDS', 'W_INJECT', 'W_OIDC', 'W_PERMS', 'W_PIN', 'W_TAG']);
 });

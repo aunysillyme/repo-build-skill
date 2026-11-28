@@ -4,7 +4,7 @@
   "package_version": "0.1.5",
   "command": "check . --json",
   "entrypoint": "package bin declared in package.json",
-  "checked": "2026-11-10T17:27:20.770Z",
+  "checked": "2026-11-28T23:30:49.981Z",
   "checker_exit": 0,
   "automated": [],
   "manual": [
