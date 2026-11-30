@@ -6,6 +6,21 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Subcommand `--help` and `-h` support across `install`, `uninstall`, `check`, `explain` and `set`.
+- `CONFIRMED` GitHub default search scope and answer-engine search crawler guidance in `references/discoverability.md`, plus explicit AI search crawler rules in `website/build.mjs`.
+- Expanded npm discovery keywords for supported AI hosts, workflows and provenance surfaces.
+
+### Changed
+
+- Faster repository and history checking via `Set`-backed file/directory lookups, cached directory symlink verification, precompiled privacy regexes, binary history blob skipping, batched tag reads and shared scan preparation.
+- Synchronized `homepage` metadata to `https://repo-build-skill.aunysillyme.dev/`, updated the 9-row sibling set, placed `Part of a set` ahead of `Optional` in `llms.txt` and refreshed package proof and self-application receipts.
+
+### Fixed
+
+- Single-pass HTML attribute decoding in `website/check.mjs` (CodeQL `js/double-escaping`), `notify-dev-site.yml` workflow test coverage and job timeout, headless `uninstall` prompt wording and the moved OpenSSF Scorecard workflow reference URL.
+
 ## [0.1.5] - 2026-11-10
 
 ### Added

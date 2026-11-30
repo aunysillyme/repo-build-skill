@@ -215,7 +215,7 @@ export async function runInstaller(args = [], io = {}) {
   }
   let readline;
   const question = io.question ?? (async prompt => {
-    if (!process.stdin.isTTY) throw Error('Use --host and --yes for a headless install.');
+    if (!process.stdin.isTTY) throw Error(`Use --host and --yes for a headless ${options.uninstall ? 'uninstall' : 'install'}.`);
     readline ??= createInterface({ input: process.stdin, output: process.stdout });
     return readline.question(prompt);
   });

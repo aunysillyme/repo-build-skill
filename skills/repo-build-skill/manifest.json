@@ -325,7 +325,7 @@
     },
     {
       "path": "references/discoverability.md",
-      "sha256": "10a4ab2eb0e31e033b4ad672858d5abc1a6e0c7fb5f7e682877e4aa80aef11c7",
+      "sha256": "a9a415e4851ea9c238c877d2dea4583270b73e7d60af44eeab7f153664e5a204",
       "kind": "card"
     },
     {
@@ -435,7 +435,7 @@
     },
     {
       "path": "references/workflows.md",
-      "sha256": "cf9858d23f4eeb0e9b50da21c26abd762e65e8644bf79a7e84ce820e0d8d864a",
+      "sha256": "73b48829e669a241b881539583d434397238c39a0005a31734b0dfbde3528749",
       "kind": "card"
     }
   ]
