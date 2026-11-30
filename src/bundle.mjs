@@ -40,8 +40,9 @@ export function generated(root) {
   const categories=[['Docs',['README.md','docs/README.md','docs/INSTALLER.md','docs/CHECKER.md','docs/EVALUATION.md','docs/RULES.md','docs/STACK.md']],['Reference',m.assets.filter(a=>a.kind==='stage'||a.kind==='card'||a.path==='SKILL.md').map(a=>`${CORE}/${a.path}`)],['Optional',['CREDITS.md','CONTRIBUTING.md','docs/PROVENANCE.md',target]]];
   const rulesDoc='# Repository checks\n\n'+rules.map(r=>`## ${r.id}: ${r.title}\n\nReader: ${r.reader}. Stage: ${r.stage}. Severity: ${r.severity}.\n\nWhy: ${r.why}\n\nPass: ${r.pass}\n\nLearn: [Stage reference](${pinned(`${CORE}/${r.learn}`)})\n`).join('\n');
   out['docs/RULES.md']=rulesDoc;
-  for(const [heading,files]of categories){index+=`\n## ${heading}\n\n`;for(const f of files){let label;try{label=firstHeading(out[f]||read(root,f));}catch{}label||=posix.basename(f).replace(/\.[^.]+$/,'').replace(/[-_]/g,' ');index+=`- [${label}](${pinned(f)}): ${label}\n`;}}
   const set=jsonOptional(root,'.repo-build/set.json');
-  out['llms.txt']=set?replaceBlock(index,renderBlocks(set,facts.name||pkg.name).llms):index;
+  const setBlock=set?renderBlocks(set,facts.name||pkg.name).llms:'';
+  for(const [heading,files]of categories){if(heading==='Optional'&&setBlock)index+=`\n${setBlock}\n`;index+=`\n## ${heading}\n\n`;for(const f of files){let label;try{label=firstHeading(out[f]||read(root,f));}catch{}label||=posix.basename(f).replace(/\.[^.]+$/,'').replace(/[-_]/g,' ');index+=`- [${label}](${pinned(f)}): ${label}\n`;}}
+  out['llms.txt']=set?replaceBlock(index,setBlock):index;
   return out;
 }

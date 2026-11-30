@@ -23,7 +23,7 @@ const mdTwins = [
 ];
 
 const assert = (cond, msg) => { if (!cond) throw Error(msg); };
-const decodeAttr = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const decodeAttr = s => s.replace(/&(?:amp|quot|#39|lt|gt);/g, e => ({ '&amp;': '&', '&quot;': '"', '&#39;': "'", '&lt;': '<', '&gt;': '>' })[e]);
 
 execFileSync(process.execPath, [join(root, 'website/security.mjs'), '--check']);
 
@@ -64,6 +64,7 @@ for (const path of pages) {
     '/assets/projects-popup.css',
     'aria-current="page"',
     repoUrl,
+    `https://www.npmjs.com/package/${NAME}`,
     packageInfo.homepage,
     `href="${origin}${route}"`,
     `href="${origin}${route}index.md"`,
@@ -122,7 +123,7 @@ for (const path of requiredFiles) {
 }
 
 const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
-assert(robots.includes('Allow: /') && !robots.includes('Disallow: /') && robots.includes(`Sitemap: ${origin}/sitemap.xml`), 'Invalid robots.txt');
+assert(robots.includes('Allow: /') && !robots.includes('Disallow: /') && ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Googlebot', 'Bingbot'].every(b => robots.includes(`User-agent: ${b}`)) && robots.includes(`Sitemap: ${origin}/sitemap.xml`), 'Invalid robots.txt');
 
 const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);

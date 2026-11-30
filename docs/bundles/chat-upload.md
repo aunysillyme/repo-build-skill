@@ -10,7 +10,7 @@ description: "Teaches you to frame, pick a stack for, scaffold, write, release a
 license: MIT
 compatibility: "Web access for each stage's live re-check; without it the work proceeds and marks those facts UNVERIFIED."
 metadata:
-  version: "0.1.5"
+  version: "0.1.6"
 ---
 
 # Repository build skill
@@ -706,15 +706,17 @@ Improve the files each reader sees, then find the places those readers already u
 
 | Grade | Tactic | Source and action |
 |---|---|---|
+| CONFIRMED | Put primary category and host terms in `name`, `description` and `topics`: default GitHub repository search queries `in:name,description,topics` and omits `README.md` unless `in:readme` is added. | [Searching for repositories](https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories); check default search scope on the ask date. |
 | CONFIRMED | Use relevant GitHub topics, at most 20 and at most 50 characters each. | [GitHub topics](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics); re-check limits before setting them. |
 | CONFIRMED | Keep the social preview image under 1 MB. | [Social preview](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview); inspect the rendered preview. |
 | CONFIRMED | Keep the useful README first; GitHub truncates content beyond 500 KiB. | [About READMEs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes); link long guides from the index. |
+| CONFIRMED | Allow answer-engine search crawlers (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`) in product-site `robots.txt` separately from model-training crawlers (`GPTBot`, `ClaudeBot`). | Re-check [OpenAI crawlers](https://developers.openai.com/api/docs/bots), [Anthropic crawlers](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) and [Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) on the ask date. |
 | PRACTICE | Keep About, package description, lead and canonical URLs in one facts source. | Run the checker and compare published metadata to the tag after each release. This reduces conflicting descriptions. |
 | PRACTICE | Put search terms in descriptive headings and brand on the command. | Capture a dated cold read and search baseline; assess whether readers can find the right task. |
 | PRACTICE | Use question headings, concise answers and sourced comparisons. | Check comprehension separately from rank. Publish a comparison when it helps the reader choose. |
 | PRACTICE | Generate llms.txt with labelled absolute links. | Follow the [proposal](https://llmstxt.org/); test agent retrieval and link resolution. |
 | REPORTED | Question and comparison pages can be cited more often by answer engines. | Read the repo-GEO synthesis in [github-morestar-skill](https://github.com/everest-an/github-morestar-skill) and the evidence-labelled findings in [legends-github](https://github.com/avalonreset/legends-github) on the ask date. Follow their cited studies and record each corpus and method before making a causal claim. |
-| REPORTED | Bing results can feed ChatGPT search. | Re-check the provider's [search documentation](https://help.openai.com/en/articles/9237897-chatgpt-search); include Bing Webmaster verification in the site handoff when applicable. |
+| REPORTED | Bing results can feed ChatGPT search. | Re-check [ChatGPT search documentation](https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt); include Bing Webmaster verification in the site handoff when applicable. |
 | REPORTED | llms.txt may receive little direct crawler traffic. | Treat the observations in [legends-github](https://github.com/avalonreset/legends-github) as reported; follow their original sources on the ask date. Measure actual request logs and keep agent-index usefulness separate from traffic. |
 
 Read official limits within the Discover stage's window. When web access is unavailable, keep the research rows UNVERIFIED while preparing metadata and copy.
@@ -1327,4 +1329,4 @@ Add this README badge, replacing `{owner}` and `{repo}`:
 Publishing requires read-only workflow permissions, an Ubuntu runner and `id-token: write` only in the Scorecard job. Keep top-level `env` and `defaults`, job-level `env` and containers absent. Every action in that job must be one of `actions/checkout`, `actions/upload-artifact`, `github/codeql-action/upload-sarif`, `ossf/scorecard-action` or `step-security/harden-runner`. Set `publish_results: true` on the Scorecard step. The API supports only the default branch; adapt `main` to that branch when needed.
 
 Private repositories need GitHub Advanced Security for the code-scanning upload; otherwise run the `scorecard` CLI.
-Re-check the [upstream reference workflow](https://github.com/ossf/scorecard/blob/main/.github/workflows/scorecard.yml) and [Scorecard action publishing restrictions](https://github.com/ossf/scorecard-action#publishing-results) before adapting the pins or permissions. The supplied reference and restrictions are dated 2026-10-27; live verification remains UNVERIFIED in this offline change.
+Re-check the [upstream reference workflow](https://github.com/ossf/scorecard-action/blob/main/examples/scorecard.yml) and [Scorecard action publishing restrictions](https://github.com/ossf/scorecard-action#publishing-results) before adapting the pins or permissions. The supplied reference and restrictions are dated 2026-10-27; live verification remains UNVERIFIED in this offline change.

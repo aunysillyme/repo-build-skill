@@ -73,6 +73,7 @@ The [compatibility page](docs/COMPATIBILITY.md) links each host's loading check.
 | [lean-computer-use](https://github.com/aunysillyme/lean-computer-use) | Background Mac computer control for AI agents: desk tools, a fresh runner subagent, retry guards and a transcript token meter, installed with one command |
 | [decompose](https://github.com/aunysillyme-dev/aunx-decompose) | Task planner and wave checker for AI coding agents: splits prompts into checkable units and parallel waves, rejecting cycles and overlapping writes |
 | [aunx-skills](https://github.com/aunysillyme-dev/aunx-skills) | Ten standalone agent skills for Claude Code, Codex, Cursor and Gemini CLI: full output keeper, number guard, docs fetch ladder, rename sweep and more |
+| [stack](https://github.com/aunysillyme-dev/stack) | AI tools list for everything you build with AI: curated stacks of tools, models and workflows as open JSON. Video and design live, more coming. |
 <!-- set:end -->
 
 ## Check any repo
@@ -133,10 +134,10 @@ Each row carries its command, measurement date, expiry and package version.
 
 | Measurement | Value | Measured | Expires |
 |---|---|---|---|
-| packed-size | 143352 bytes | 2026-10-28 | 2027-01-26 |
-| unpacked-size | 455893 bytes | 2026-10-28 | 2027-01-26 |
-| help-time | 30.9 ms | 2026-10-28 | 2027-01-26 |
-| checker-time | 28 ms | 2026-10-28 | 2027-01-26 |
+| packed-size | 147104 bytes | 2026-11-30 | 2027-02-28 |
+| unpacked-size | 466248 bytes | 2026-11-30 | 2027-02-28 |
+| help-time | 37.6 ms | 2026-11-30 | 2027-02-28 |
+| checker-time | 12.2 ms | 2026-11-30 | 2027-02-28 |
 
 Run `npm run proof` to refresh deterministic package measurements.
 Show current rows here; expired rows warn while work and releases continue.
@@ -162,15 +163,15 @@ The owner completes the first publish and trust setup; CI publishes the tested a
 
 ### Which language should my CLI use?
 
-Start with the runtime your users already have and the install command they expect, then record budgets in the stack card.
+Start with the runtime your users already have and the install command they expect, then record budgets in the repo-build-skill stack card.
 Run `npx repo-build-skill check .` after your AI prepares that card and the repo files.
 
 ### Where do I launch an open-source developer tool?
 
-Ask your AI to use Launch venues, check each venue's current rules and give every submission a follow-up date.
+Ask your AI to use the repo-build-skill Launch venues stage, check each venue's current rules and give every submission a follow-up date.
 Run `npx repo-build-skill check .` before the owner submits the finished listing, and add `--strict` once a private list is in place.
 
-### How is it different from website-build-skill?
+### What is the difference between repo-build-skill and website-build-skill?
 
 repo-build-skill teaches repository structure, metadata, publishing and launch; website-build-skill teaches website work.
 Use `npx repo-build-skill` for this pack and hand the Product site brief to website-build-skill when your repo needs a site.

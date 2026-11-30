@@ -15,7 +15,7 @@ const { rows } = JSON.parse(read('.repo-build/set.json'));
 const origin = `https://${NAME}.aunysillyme.dev`;
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const repository = facts.repository;
-const npm = pkg.homepage;
+const npm = `https://www.npmjs.com/package/${NAME}`;
 const socialAlt = `${NAME}: skill pack that teaches your AI to build, release and launch a GitHub repository.`;
 const popup = renderProjectsPopup({ rows, current: NAME, id: 'projects-popup', fallbackHref: 'https://aunysillyme.dev/#projects' });
 const trace = '<svg class="card-trace" aria-hidden="true" focusable="false"><rect class="ray-tail" x=".5" y=".5" pathLength="100"/><rect class="ray-mid" x=".5" y=".5" pathLength="100"/><rect class="ray-tip" x=".5" y=".5" pathLength="100"/></svg>';
@@ -65,19 +65,19 @@ const docs = [
 
 const faqs = [
   {
-    question: 'What does the checker do?',
-    answerHtml: 'It inspects repository files and explains findings. Your AI applies the method and makes changes.',
-    answerText: 'It inspects repository files and explains findings. Your AI applies the method and makes changes.'
+    question: `What does the ${NAME} checker do?`,
+    answerHtml: `The ${esc(NAME)} checker inspects repository files read-only and explains findings. Your AI applies the method and makes changes.`,
+    answerText: `The ${NAME} checker inspects repository files read-only and explains findings. Your AI applies the method and makes changes.`
   },
   {
     question: 'Who publishes the repository?',
-    answerHtml: 'The owner completes publication and public visibility changes. The AI prepares the artifacts and checks.',
-    answerText: 'The owner completes publication and public visibility changes. The AI prepares the artifacts and checks.'
+    answerHtml: `The owner completes publication and public visibility changes while your AI prepares the release artifacts and checks with ${esc(NAME)}.`,
+    answerText: `The owner completes publication and public visibility changes while your AI prepares the release artifacts and checks with ${NAME}.`
   },
   {
-    question: 'Where can I find host instructions?',
-    answerHtml: 'Read the <a href="/docs/compatibility/">compatibility guide</a> for host-specific routes and loading evidence.',
-    answerText: `Read the compatibility guide at ${origin}/docs/compatibility/ for host-specific routes and loading evidence.`
+    question: 'Where can I find supported AI host instructions?',
+    answerHtml: `Read the ${esc(NAME)} <a href="/docs/compatibility/">compatibility guide</a> for Claude Code, Codex, Cursor, Gemini (via Antigravity CLI) and AGENTS.md setup.`,
+    answerText: `Read the ${NAME} compatibility guide at ${origin}/docs/compatibility/ for Claude Code, Codex, Cursor, Gemini (via Antigravity CLI) and AGENTS.md setup.`
   }
 ];
 
@@ -440,7 +440,7 @@ const twins = renderedPages.map(item => {
   return md;
 });
 
-writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+writeFileSync(join(out, 'robots.txt'), ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Googlebot', 'Bingbot', '*'].map(agent => `User-agent: ${agent}\nAllow: /`).join('\n\n') + `\n\nSitemap: ${origin}/sitemap.xml\n`);
 
 const sitemapUrls = ['/', ...docs.map(d => d.route)]
   .map(route => `  <url><loc>${origin}${route}</loc><lastmod>${lastmod}</lastmod></url>`)

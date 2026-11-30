@@ -1,7 +1,7 @@
 import { NAME,VERSION } from './constants.mjs';
 export const help=`${NAME} ${VERSION}
 Usage: ${NAME} [install] [--host HOST] [--scope project|user] [--dir PATH] [--yes] [--dry-run]
-       ${NAME} uninstall [--host HOST] [--scope project|user] [--dir PATH] [--dry-run]
+       ${NAME} uninstall [--host HOST] [--scope project|user] [--dir PATH] [--yes] [--dry-run]
        ${NAME} check [path] [--json] [--online] [--strict] [--history] [--house]
        ${NAME} explain CODE
        ${NAME} set sync|check
@@ -9,7 +9,7 @@ Usage: ${NAME} [install] [--host HOST] [--scope project|user] [--dir PATH] [--ye
 Hosts: claude-code, codex, gemini-antigravity, cursor, agents-md, chat-upload`;
 export async function main(args=process.argv.slice(2),io={}) {
   try {
-    if(args.length===1&&args[0]==='--help')return {code:0,message:help};
+    if(args.includes('--help')||args.includes('-h'))return {code:0,message:help};
     if(args.length===1&&args[0]==='--version')return {code:0,message:VERSION};
     if(args[0]==='explain') {
       if(args.length!==2)throw Error('Usage: explain CODE');

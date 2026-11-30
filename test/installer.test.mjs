@@ -227,3 +227,12 @@ test('codex and gemini-antigravity share one destination as one install', t => {
   assert.match(first.message, /codex/);
   assert.equal(uninstall(codex.options).code, 0); assert.deepEqual(fs.readdirSync(codex.dir), []);
 });
+
+test('subcommands accept --help and -h with exit 0', async () => {
+  const { main } = await import('../src/cli.mjs');
+  for (const args of [['install', '--help'], ['uninstall', '--help'], ['check', '--help'], ['explain', '--help'], ['set', '--help'], ['-h']]) {
+    const got = await main(args);
+    assert.equal(got.code, 0, args.join(' '));
+    assert.match(got.message, /Usage:/);
+  }
+});
