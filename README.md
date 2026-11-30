@@ -134,10 +134,10 @@ Each row carries its command, measurement date, expiry and package version.
 
 | Measurement | Value | Measured | Expires |
 |---|---|---|---|
-| packed-size | 147039 bytes | 2026-11-28 | 2027-02-26 |
-| unpacked-size | 466037 bytes | 2026-11-28 | 2027-02-26 |
-| help-time | 56.8 ms | 2026-11-28 | 2027-02-26 |
-| checker-time | 16.4 ms | 2026-11-28 | 2027-02-26 |
+| packed-size | 147104 bytes | 2026-11-30 | 2027-02-28 |
+| unpacked-size | 466248 bytes | 2026-11-30 | 2027-02-28 |
+| help-time | 37.6 ms | 2026-11-30 | 2027-02-28 |
+| checker-time | 12.2 ms | 2026-11-30 | 2027-02-28 |
 
 Run `npm run proof` to refresh deterministic package measurements.
 Show current rows here; expired rows warn while work and releases continue.

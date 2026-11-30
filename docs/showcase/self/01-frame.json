@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "stage": "01-frame",
-  "package_version": "0.1.5",
+  "package_version": "0.1.6",
   "command": "check . --json",
   "entrypoint": "package bin declared in package.json",
-  "checked": "2026-11-30T02:49:29.207Z",
+  "checked": "2026-11-30T02:56:56.426Z",
   "checker_exit": 0,
   "automated": [
     {

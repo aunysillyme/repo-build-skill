@@ -6,6 +6,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-11-29
+
 ### Added
 
 - Subcommand `--help` and `-h` support across `install`, `uninstall`, `check`, `explain` and `set`.
@@ -14,6 +16,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Upgraded 20 GitHub discovery topic slots across `.repo-build/facts.json` and `REPO_SETTINGS.md` (#9).
 - Faster repository and history checking via `Set`-backed file/directory lookups, cached directory symlink verification, precompiled privacy regexes, binary history blob skipping, batched tag reads and shared scan preparation.
 - Synchronized `homepage` metadata to `https://repo-build-skill.aunysillyme.dev/`, updated the 9-row sibling set, placed `Part of a set` ahead of `Optional` in `llms.txt` and refreshed package proof and self-application receipts.
 
@@ -78,7 +81,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Public synthetic outcome fixtures and dated package measurements make claims reproducible.
 - Release, proof refresh and repository health workflows document the maintenance loop.
 
-[Unreleased]: https://github.com/aunysillyme/repo-build-skill/compare/v0.1.5...HEAD
+[Unreleased]: https://github.com/aunysillyme/repo-build-skill/compare/v0.1.6...HEAD
+[0.1.6]: https://github.com/aunysillyme/repo-build-skill/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/aunysillyme/repo-build-skill/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/aunysillyme/repo-build-skill/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/aunysillyme/repo-build-skill/compare/v0.1.2...v0.1.3
