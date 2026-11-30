@@ -11,7 +11,7 @@ Homepage: https://repo-build-skill.aunysillyme.dev/
 
 Repository: https://github.com/aunysillyme/repo-build-skill
 
-Topics: agent-skills, skill-pack, claude-skills, claude-code, codex, agents-md, llms-txt, readme, github, open-source, repository, github-seo, seo, aeo, npm, pypi, trusted-publishing, provenance, release-automation, developer-tools
+Topics: aeo, agent-skills, agents-md, ai-agents, claude-code, claude-skills, cli, codex, cursor, developer-tools, github-actions, github-seo, llms-txt, npm, provenance, readme, release-automation, seo, skill-pack, trusted-publishing
 
 Source of truth: [.repo-build/facts.json](.repo-build/facts.json) and [package.json](package.json).
 Use GitHub's default repository link preview.
