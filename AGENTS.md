@@ -16,6 +16,7 @@ Use `npm run proof` for deterministic package measurements and `npm run eval` fo
 Read `CONTRIBUTING.md`, `RELEASING.md` and the applicable adapter before editing.
 Update source stage content and rule objects, then regenerate derived files.
 Keep release versions aligned across the package, lockfile, plugin and skill manifests.
+Commit messages and PR text describe the change only. No internal tracker ids.
 
 ## Enforced rules
 
