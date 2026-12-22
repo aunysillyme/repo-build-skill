@@ -136,6 +136,9 @@ This is aun-repo-health: public parity checks that open, update or close one hea
 **Writes:** one `repo-health` issue while findings remain; closes open health issues after a clean observation.
 It neither fetches nor synchronizes the canonical set source in CI.
 The maintainer refreshes set data with `npx repo-build-skill set sync`, which also vendors `scripts/check-set.mjs` and pins its hash, and reviews the diff.
+For a matching npm repository, sync compares the selected version's publication date with the latest GitHub commit for the set file.
+It keeps the canonical line when the set file is at least as recent. If either date is missing, sync continues to use the matching npm description.
+A description over 160 characters triggers an `R_DESC` notice and leaves the canonical line in place.
 
 **Closed loop:** the issue carries current findings and the reproduce command.
 The next scheduled or manual run observes the repair and closes the issue after parity is restored.
