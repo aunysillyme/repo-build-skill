@@ -64,24 +64,36 @@ export async function syncSet({ root = process.cwd(), fetchImpl = globalThis.fet
     const response = await request(fetchImpl, source);
     const sourceBytes = Buffer.from(await response.arrayBuffer());
     const set = validateSet(JSON.parse(sourceBytes.toString('utf8')));
+    const overlong = [], updates = [];
     for (const row of set.rows) {
       let registry;
       try { registry = await request(fetchImpl, `https://registry.npmjs.org/${encodeURIComponent(row.name)}`); }
       catch (error) { if (error.status === 404) continue; throw error; }
       const metadata = await registry.json();
-      const latest = metadata.versions?.[metadata['dist-tags']?.latest] ?? metadata;
-      const description = plainLine(latest.description), key = repoKey(row.url);
-      if (description && key && key === repoKey(latest.repository ?? metadata.repository)) row.line = description;
+      const version = metadata['dist-tags']?.latest;
+      const latest = metadata.versions?.[version] ?? metadata;
+      const key = repoKey(row.url);
+      if (!key || key !== repoKey(latest.repository ?? metadata.repository)) continue;
+      if (latest.description?.length > 160) { overlong.push(row.name); continue; }
+      const description = plainLine(latest.description);
+      if (description) updates.push({ row, description, published: Date.parse(metadata.time?.[version]) });
     }
-    validateSet(set);
-    let commit = null;
+    let commit = null, sourceDate = NaN;
     const api = commitURL(source);
     if (api) {
       const token = env.GITHUB_TOKEN;
       const commits = await (await request(fetchImpl, api, { headers: { Accept: 'application/vnd.github+json', ...(token ? { Authorization: `Bearer ${token}` } : {}) } })).json();
-      commit = Array.isArray(commits) ? commits[0]?.sha ?? null : commits.sha ?? null;
+      const latestCommit = Array.isArray(commits) ? commits[0] : commits;
+      commit = latestCommit?.sha ?? null;
+      sourceDate = Date.parse(latestCommit?.commit?.committer?.date);
       if (commit !== null && !/^[a-f0-9]{40,64}$/i.test(commit)) throw Error('GitHub returned an invalid set commit');
     }
+    for (const { row, description, published } of updates) {
+      // A missing date on either side retains the registry fallback.
+      if (published <= sourceDate) continue;
+      row.line = description;
+    }
+    validateSet(set);
     const bytes = Buffer.from(JSON.stringify(set, null, 2) + '\n'), renderer = rendererBytes(), wrapper = wrapperBytes();
     const lock = { source, commit, sha256: sha256(sourceBytes), vendored_sha256: sha256(bytes), renderer_sha256: sha256(renderer), check_sha256: sha256(wrapper), fetched: new Date(now).toISOString().slice(0, 10) };
     const blocks = renderBlocks(set, currentName(root));
@@ -99,6 +111,7 @@ export async function syncSet({ root = process.cwd(), fetchImpl = globalThis.fet
     outputs.push(...blocksByFile.map(([rel, block]) => [rel, replaceBlock(fs.readFileSync(safeOutput(root, rel), 'utf8'), block)]));
     for (const dir of ['.repo-build', 'scripts']) fs.mkdirSync(safeOutput(root, dir), { recursive: true });
     for (const [rel, output] of outputs) fs.writeFileSync(safeOutput(root, rel), output);
-    return { code: 0, message: 'Set synchronized and rendered.', lock };
+    const notice = overlong.length ? ` R_DESC: kept canonical lines for npm descriptions over 160 characters: ${overlong.join(', ')}.` : '';
+    return { code: 0, message: `Set synchronized and rendered.${notice}`, lock };
   } catch (error) { return { code: error.code === 'ENOENT' || error instanceof SyntaxError ? 2 : 3, message: error.message }; }
 }

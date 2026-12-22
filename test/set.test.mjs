@@ -327,3 +327,37 @@ test('reference wrapper and this repository vendored wrapper are byte-identical 
   assert.ok(vendored.equals(shippedWrapper()));
   assert.equal(JSON.parse(fs.readFileSync(path.join(root, '.repo-build/set.lock.json'), 'utf8')).check_sha256, sha256(vendored));
 });
+
+test('set sync keeps newer canonical copy and checks the selected npm version date', async t => {
+  const sourceDate = '2026-10-18T12:00:00Z';
+  for (const [publishedAt, expected] of [
+    ['2026-10-17T12:00:00Z', rows[0].line],
+    [sourceDate, rows[0].line],
+    ['2026-10-19T12:00:00Z', 'Latest description.'],
+    [undefined, 'Latest description.'],
+  ]) {
+    const registry = published('Latest description.', rows[0].url);
+    registry.time = { '2.0.0': publishedAt, modified: '2026-10-20T12:00:00Z' };
+    const { root, fetchImpl } = syncFixture(t, { registry });
+    const fetchWithDate = async url => String(url).startsWith('https://api.github.com/')
+      ? response([{ sha: 'b'.repeat(40), commit: { committer: { date: sourceDate } } }]) : fetchImpl(url);
+    const result = await syncSet({ root, fetchImpl: fetchWithDate, now: syncNow, env: {} });
+    assert.equal(result.code, 0, result.message);
+    const data = JSON.parse(fs.readFileSync(path.join(root, '.repo-build/set.json'), 'utf8'));
+    assert.equal(data.rows[0].line, expected);
+    assert.equal(checkSet(root).code, 0);
+  }
+});
+
+test('set sync reports overlong registry descriptions and keeps canonical copy', async t => {
+  for (const length of [160, 161]) {
+    const text = 'a'.repeat(length);
+    const { root, fetchImpl } = syncFixture(t, { registry: published(text, rows[0].url) });
+    const result = await syncSet({ root, fetchImpl, now: syncNow, env: {} });
+    assert.equal(result.code, 0, result.message);
+    const data = JSON.parse(fs.readFileSync(path.join(root, '.repo-build/set.json'), 'utf8'));
+    assert.equal(data.rows[0].line, length === 160 ? text : rows[0].line);
+    if (length > 160) assert.match(result.message, /R_DESC.*160.*alpha-tool/);
+    else assert.doesNotMatch(result.message, /R_DESC/);
+  }
+});
