@@ -1,41 +1,41 @@
 [
   {
     "id": "packed-size",
-    "value": 147104,
+    "value": 147127,
     "unit": "bytes",
     "command": "npm pack --dry-run --json --ignore-scripts",
-    "measured": "2026-11-30T02:56:55.289Z",
-    "expires": "2027-02-28T02:56:55.289Z",
+    "measured": "2026-12-21T19:14:19.694Z",
+    "expires": "2027-03-21T19:14:19.694Z",
     "package_version": "0.1.6",
     "subject": "package"
   },
   {
     "id": "unpacked-size",
-    "value": 466248,
+    "value": 466327,
     "unit": "bytes",
     "command": "npm pack --dry-run --json --ignore-scripts",
-    "measured": "2026-11-30T02:56:55.289Z",
-    "expires": "2027-02-28T02:56:55.289Z",
+    "measured": "2026-12-21T19:14:19.694Z",
+    "expires": "2027-03-21T19:14:19.694Z",
     "package_version": "0.1.6",
     "subject": "package"
   },
   {
     "id": "help-time",
-    "value": 37.6,
+    "value": 24.2,
     "unit": "ms",
     "command": "node scripts/proof.mjs --deterministic",
-    "measured": "2026-11-30T02:56:55.289Z",
-    "expires": "2027-02-28T02:56:55.289Z",
+    "measured": "2026-12-21T19:14:19.694Z",
+    "expires": "2027-03-21T19:14:19.694Z",
     "package_version": "0.1.6",
     "subject": "package"
   },
   {
     "id": "checker-time",
-    "value": 12.2,
+    "value": 8.3,
     "unit": "ms",
     "command": "node scripts/proof.mjs --deterministic",
-    "measured": "2026-11-30T02:56:55.289Z",
-    "expires": "2027-02-28T02:56:55.289Z",
+    "measured": "2026-12-21T19:14:19.694Z",
+    "expires": "2027-03-21T19:14:19.694Z",
     "package_version": "0.1.6",
     "subject": "package"
   }
